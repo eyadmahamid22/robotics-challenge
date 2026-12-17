@@ -241,6 +241,7 @@ button:disabled{opacity:.5;cursor:default}
         <button class="dbtn" id="jGo">يلا! ✔</button>
         <div class="err" id="jErr2"></div>
       </div>
+      <div style="opacity:.6;font-size:13px;direction:ltr">v3.2</div>
       <button class="hostlink" id="toHost">👨‍🏫 أنا المعلّم: افتح لعبة جديدة</button>
     </div>
   </div>
@@ -605,7 +606,7 @@ const BAD_TOKEN=['كس','زب','ass','כוס','זין'];
 function badName(n){const t=String(n).toLowerCase().replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا');const z=t.replace(/[\s._\-*0-9]+/g,'');if(BAD_LONG.some(w=>z.includes(w)))return true;return t.split(/[\s._\-]+/).some(tok=>BAD_TOKEN.includes(tok))}
 
 /* =================== networking =================== */
-const PREFIX='robo26-';
+const PREFIX='robo26-';const BUILD='32';
 const qs=new URLSearchParams(location.search);
 const SB_URL='https://rpedqhosvwoirhdwqbmk.supabase.co',SB_KEY='sb_publishable_EXXXKr9UWlVfJWb9V5DCTw_1seWi5Db';
 let SBC=null;function sbc(){if(!SBC)SBC=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false},realtime:{params:{eventsPerSecond:40}}});return SBC}
@@ -651,7 +652,7 @@ function openHostPeer(tries,pin,onOpen){
 function lobby(){
   H.phase='lobby';show('sHLobby');saveHost();
   const base=location.href.split('?')[0].split('#')[0];const ps=qs.get('ps');
-  $('lkUrl').textContent=base;H.link=base+'?pin='+H.pin+(ps?'&ps='+ps:'');
+  $('lkUrl').textContent=base;H.link=base+'?pin='+H.pin+'&v='+BUILD;
   $('pinTxt').textContent=H.pin;renderLobby();music(true);
   try{if(typeof qrcode==='function'&&(/^https?:/.test(H.link)||qs.has('qrtest'))){const q=qrcode(0,'M');q.addData(H.link);q.make();const svg=q.createSvgTag({cellSize:4,margin:2,scalable:true});$('qrBox').innerHTML=svg+'<span>🔍 كبّر</span>';$('qrBox').hidden=false;$('qrBigImg').innerHTML=svg;$('qrBigPin').textContent=H.pin;$('qrBox').onclick=()=>{$('qrBig').hidden=false};$('qrClose').onclick=()=>{$('qrBig').hidden=true}}}catch(e){}
 }
