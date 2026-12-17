@@ -341,7 +341,7 @@ button:disabled{opacity:.5;cursor:default}
 <div id="qrBig" hidden><div class="qrin"><div class="qrq" id="qrBigImg"></div><div class="cai" style="font-size:30px;font-weight:900">📱 صوّر بكاميرا التلفون</div><div class="cai" style="font-size:22px">أو افتحوا الرابط واكتبوا الرقم: <b style="direction:ltr;display:inline-block;letter-spacing:4px;font-size:36px" id="qrBigPin"></b></div><button class="dbtn" id="qrClose" style="margin-top:10px">✕ سكّر</button></div></div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
 {
@@ -605,10 +605,12 @@ const BAD_TOKEN=['كس','زب','ass','כוס','זין'];
 function badName(n){const t=String(n).toLowerCase().replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا');const z=t.replace(/[\s._\-*0-9]+/g,'');if(BAD_LONG.some(w=>z.includes(w)))return true;return t.split(/[\s._\-]+/).some(tok=>BAD_TOKEN.includes(tok))}
 
 /* =================== networking =================== */
-const PREFIX='ytek-robo-26-';
+const PREFIX='robo26-';
 const qs=new URLSearchParams(location.search);
-function peerOpts(){const ps=qs.get('ps');if(!ps)return{debug:0};const[h,p]=ps.split(':');return{host:h,port:+p||9000,path:'/',secure:false,debug:0}}
-function hasPeer(){return typeof Peer!=='undefined'}
+const SB_URL='https://rpedqhosvwoirhdwqbmk.supabase.co',SB_KEY='sb_publishable_EXXXKr9UWlVfJWb9V5DCTw_1seWi5Db';
+let SBC=null;function sbc(){if(!SBC)SBC=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false},realtime:{params:{eventsPerSecond:40}}});return SBC}
+function hasPeer(){return typeof supabase!=='undefined'&&!!supabase.createClient}
+const CID=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
 const TEAMS=[['🔴','الأحمر','#e21b3c'],['🔵','الأزرق','#1368ce'],['🟡','الأصفر','#d89e00'],['🟢','الأخضر','#26890c']];
 
 /* =================== HOST =================== */
@@ -629,16 +631,22 @@ $('mkGame').onclick=()=>{
   if(!hasPeer()){$('hErr').textContent='⚠️ ما قدرت أحمّل مكتبة الاتصال. تأكّد من الإنترنت وحدّث الصفحة.';return}
   clearHost();$('mkGame').disabled=true;$('hErr').textContent='⏳ بفتح اللعبة…';openHostPeer(0,null,()=>lobby());
 };
+/* host transport: players -> host on channel "-u" (HTTP sends), host -> players on "-d" (batched broadcasts) */
+const HN={conns:{},q:{},all:[],ft:0};
+function hconn(cid){let c=HN.conns[cid];if(c)return c;c={cid,open:true,_rl:{t:0,n:0},last:Date.now(),send(m){if(!this.open)return;(HN.q[cid]=HN.q[cid]||[]).push(m);hflush()},close(){this.open=false}};HN.conns[cid]=c;return c}
+function hflush(){if(HN.ft)return;HN.ft=setTimeout(()=>{HN.ft=0;const to=HN.q,all=HN.all;HN.q={};HN.all=[];if(!Object.keys(to).length&&!all.length)return;try{H.down.send({type:'broadcast',event:'m',payload:{to,all}})}catch(e){}},60)}
 function openHostPeer(tries,pin,onOpen){
   H.pin=pin||String(Math.floor(100000+Math.random()*900000));
-  const p=new Peer(PREFIX+H.pin,peerOpts());H.peer=p;
-  p.on('open',()=>{onOpen&&onOpen()});
-  p.on('error',e=>{
-    if(e.type==='unavailable-id'){p.destroy();if(pin){if(tries<15){setTimeout(()=>openHostPeer(tries+1,pin,onOpen),2000);$('hErr').textContent='⏳ برجّع الرقم القديم… ('+(tries+1)+')';}else{$('hErr').textContent='⚠️ ما قدرت أرجّع نفس الرقم. افتح لعبة جديدة.';$('mkGame').disabled=false}return}if(tries<5){openHostPeer(tries+1,null,onOpen);return}}
-    if(e.type==='peer-unavailable')return;
-    if(H.phase==='setup'){$('hErr').textContent='⚠️ مشكلة اتصال ('+e.type+'). تأكّد من الإنترنت وجرّب كمان مرّة.';$('mkGame').disabled=false}else toast('⚠️ مشكلة اتصال: '+e.type)});
-  p.on('disconnected',()=>{setTimeout(()=>{try{if(!p.destroyed)p.reconnect()}catch(e){}},1000)});
-  p.on('connection',conn=>{conn._rl={t:0,n:0};conn.on('data',d=>{const now=Date.now();if(now-conn._rl.t>1000){conn._rl={t:now,n:0}}if(++conn._rl.n>25)return;onHostData(conn,d)});conn.on('close',()=>onClose(conn))});
+  const sb=sbc();if(H.up){try{sb.removeChannel(H.up);sb.removeChannel(H.down)}catch(e){}}
+  H.down=sb.channel(PREFIX+H.pin+'-d',{config:{broadcast:{self:false}}});
+  H.up=sb.channel(PREFIX+H.pin+'-u',{config:{broadcast:{self:false}}});
+  let ok=0,opened=false;const ready=()=>{if(++ok===2&&!opened){opened=true;H.peer=true;onOpen&&onOpen()}};
+  H.up.on('broadcast',{event:'m'},({payload})=>{if(!payload||typeof payload!=='object')return;const cid=String(payload.from||'').slice(0,20);if(!cid)return;const c=hconn(cid);
+    const now=Date.now();if(now-c._rl.t>1000)c._rl={t:now,n:0};if(++c._rl.n>25)return;c.last=now;if(!c.open){c.open=true}
+    const d=payload.d;if(!d||typeof d!=='object')return;if(d.k==='hello'){c.send({k:'hi'});return}if(d.k==='hb')return;onHostData(c,d)});
+  const st=(s)=>{if(s==='SUBSCRIBED')ready();else if((s==='CHANNEL_ERROR'||s==='TIMED_OUT')&&!opened){$('hErr').textContent='⚠️ مشكلة اتصال بالسيرفر. تأكّد من الإنترنت وجرّب كمان مرّة.';$('mkGame').disabled=false;if($('resumeB'))$('resumeB').disabled=false}};
+  H.down.subscribe(st);H.up.subscribe(st);
+  clearInterval(H.hbI);H.hbI=setInterval(()=>{const now=Date.now();for(const cid in HN.conns){const c=HN.conns[cid];if(c.open&&now-c.last>16000){c.open=false;onClose(c)}}HN.all.push({k:'hb'});hflush()},5000);
 }
 function lobby(){
   H.phase='lobby';show('sHLobby');saveHost();
@@ -672,7 +680,7 @@ function onHostData(conn,d){
       const team=H.teams?active().length%H.teams:0;
       p={id:'p'+Math.random().toString(36).slice(2,9),tok,name:nm,score:0,streak:0,ans:{},online:true,team,st:{maxS:0,best:null,stage:{}},bonus:0};H.players[p.id]=p;H.order.push(p.id);sfx.join();
     }
-    const old=H.conns[p.id];if(old&&old!==conn&&old.open){try{old.send({k:'dup'});setTimeout(()=>{try{old.close()}catch(e){}},300)}catch(e){}}
+    const old=H.conns[p.id];if(old&&old!==conn&&old.open){old.send({k:'dup'});setTimeout(()=>old.close(),400)}
     conn._pid=p.id;H.conns[p.id]=conn;p.online=true;
     conn.send({k:'welcome',name:p.name,score:p.score,team:H.teams?p.team:-1});
     if(H.phase==='lobby')renderLobby();else resync(p);
@@ -828,7 +836,7 @@ $('resumeB').onclick=()=>{const s=loadHost();if(!s)return;if(!hasPeer()){$('hErr
   Object.assign(H,{players:{},order:s.order,stages:s.stages,seq:s.seq,mul:s.mul,teams:s.teams,gift:s.gift,seen:s.seen||{},qlog:s.qlog||{}});
   for(const id in s.players)H.players[id]=Object.assign({online:false},s.players[id]);
   $('resumeB').disabled=true;$('hErr').textContent='⏳ برجّع اللعبة…';
-  openHostPeer(0,s.pin,()=>{const base=location.href.split('?')[0];H.link=base+'?pin='+H.pin;$('lkUrl').textContent=base;$('pinTxt').textContent=H.pin;
+  openHostPeer(0,s.pin,()=>{HN.all.push({k:'rejoin'});hflush();setTimeout(()=>{HN.all.push({k:'rejoin'});hflush()},3000);const base=location.href.split('?')[0];H.link=base+'?pin='+H.pin;$('lkUrl').textContent=base;$('pinTxt').textContent=H.pin;
     if(s.phase==='lobby'||s.pos<0){lobby();return}
     $('jump').innerHTML='<option value="">↪ انتقل لمرحلة…</option>'+H.stages.map(si=>`<option value="${si}">${STAGES[si].ic} ${STAGES[si].n}</option>`).join('');
     show('sHGame');H.phase='reveal';const resumeAt=(s.phase==='q'||s.phase==='count'||s.phase==='intro'||s.phase==='gift')?s.pos-1:s.pos;H.pos=resumeAt;
@@ -861,18 +869,19 @@ $('jNext').onclick=()=>{
   PL.pin=pin;$('jErr1').textContent='⏳ بدوّر ع اللعبة…';$('jNext').disabled=true;connectPlayer(()=>{$('jStep1').hidden=true;$('jStep2').hidden=false;$('jName').value=ls.get('robo_name')||'';$('jName').focus()});
 };
 function netBanner(on){$('netB').hidden=!on}
-function scheduleReconnect(){if(!PL.joined||PL.ended||PL.reT)return;netBanner(true);PL.reT=setTimeout(()=>{PL.reT=0;connectPlayer(()=>{})},Math.min(8000,1500+PL.retry++*1000))}
+function scheduleReconnect(){netBanner(true)}
 function connectPlayer(onOk){
-  if(PL.peer)try{PL.peer.destroy()}catch(e){}
-  const p=new Peer(peerOpts());PL.peer=p;let done=false;
-  const fail=m=>{if(done)return;done=true;if(PL.joined){scheduleReconnect();return}$('jErr1').textContent=m;$('jNext').disabled=false;try{p.destroy()}catch(e){}};
-  const to=setTimeout(()=>fail('ما لقيت لعبة بهالرقم. تأكّد من الرقم.'),12000);
-  p.on('error',e=>{clearTimeout(to);if(PL.joined){done=true;scheduleReconnect();return}if(e.type==='peer-unavailable')fail('ما لقيت لعبة بهالرقم. تأكّد من الرقم.');else fail('⚠️ مشكلة اتصال. جرّب كمان مرّة.')});
-  p.on('open',()=>{const c=p.connect(PREFIX+PL.pin,{reliable:true});PL.conn=c;
-    c.on('open',()=>{clearTimeout(to);done=true;PL.retry=0;netBanner(false);if(PL.joined){c.send({k:'join',name:PL.name,tok:PL.tok})}else onOk()});
-    c.on('data',onPlayerData);
-    c.on('close',()=>{if(PL.conn===c&&PL.joined&&!PL.ended&&!PL.dup)scheduleReconnect()});
-  });
+  const sb=sbc();let done=false;
+  if(!PL.down||PL.down.pin!==PL.pin){if(PL.down){try{sb.removeChannel(PL.down);sb.removeChannel(PL.up)}catch(e){}}
+    PL.down=sb.channel(PREFIX+PL.pin+'-d',{config:{broadcast:{self:false}}});PL.down.pin=PL.pin;
+    PL.up=sb.channel(PREFIX+PL.pin+'-u');
+    PL.down.on('broadcast',{event:'m'},({payload})=>{if(!payload)return;PL.lastHost=Date.now();netBanner(false);const mine=payload.to&&payload.to[CID];(payload.all||[]).forEach(m=>{if(m.k==='rejoin'&&PL.joined&&!PL.ended)PL.conn.send({k:'join',name:PL.name,tok:PL.tok})});if(Array.isArray(mine))mine.forEach(m=>{if(m.k==='hi'){PL.hi&&PL.hi();return}onPlayerData(m)})});
+    PL.conn={open:true,send:m=>{PL.up.httpSend('m',{from:CID,d:m}).catch(()=>{})}};
+    PL.down.subscribe(s=>{if(s==='SUBSCRIBED'){PL.subOk=true;if(PL.joined&&!PL.ended)PL.conn.send({k:'join',name:PL.name,tok:PL.tok});else PL.conn.send({k:'hello'})}else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT'){if(PL.joined)netBanner(true)}});
+    clearInterval(PL.hbI);PL.hbI=setInterval(()=>{if(PL.joined&&!PL.ended){PL.conn.send({k:'hb'});if(PL.lastHost&&Date.now()-PL.lastHost>15000)netBanner(true)}},6000);
+  }else if(PL.subOk)PL.conn.send({k:'hello'});
+  const to=setTimeout(()=>{if(done)return;done=true;$('jErr1').textContent='ما لقيت لعبة بهالرقم. تأكّد من الرقم، وإنه صفحة المعلّم مفتوحة.';$('jNext').disabled=false},9000);
+  PL.hi=()=>{if(done)return;done=true;clearTimeout(to);PL.lastHost=Date.now();onOk()};
 }
 $('jGo').onclick=()=>{
   const n=cleanName($('jName').value);if(!$('jName').value.trim()){$('jErr2').textContent='اكتب اسمك';return}
