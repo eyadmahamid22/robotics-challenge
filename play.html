@@ -154,6 +154,7 @@ button:disabled{opacity:.5;cursor:default}
 .qrq svg{width:min(70vh,86vw);height:auto;display:block}
 #qrBox svg{width:112px;height:112px}
 /* python pack */
+.packsw{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}.packsw button{min-height:56px;font-size:20px}.packsw button.pon{background:#ffb400;color:#1a1a2e;outline:3px solid #fff}
 body.py{--pur:#16335f;--pur2:#0b1f40}
 body.py .logo small{color:#FFD43B}
 .pyc{background:#1e2233;color:#e6e9f2;border-radius:12px;padding:12px 16px 12px 10px;font:600 clamp(17px,2.3vw,25px)/1.55 'JetBrains Mono',Cairo,Consolas,monospace;text-align:left;direction:ltr;box-shadow:0 5px 0 rgba(0,0,0,.25);max-width:100%;overflow-x:auto;counter-reset:ln;display:grid;justify-items:start}
@@ -272,8 +273,8 @@ body.py .logo small{color:#FFD43B}
         <button class="dbtn" id="jGo">يلا! ✔</button>
         <div class="err" id="jErr2"></div>
       </div>
-      <div style="opacity:.6;font-size:13px;direction:ltr">v3.3</div>
-      <div style="opacity:.6;font-size:13px">نسخة 3.3</div>
+      <div style="opacity:.6;font-size:13px;direction:ltr">v3.4</div>
+      <div style="opacity:.6;font-size:13px">نسخة 3.4</div>
       <button class="hostlink" id="toHost">👨‍🏫 أنا المعلّم: افتح لعبة جديدة</button>
     </div>
   </div>
@@ -312,6 +313,7 @@ body.py .logo small{color:#FFD43B}
   <div class="setup">
     <div class="logo" style="text-align:start;font-size:clamp(34px,5vw,56px)">👨‍🏫 لعبة جديدة<small>اختار المراحل اللي بدك إياها. بتقدر توقف أو تنط لأي مرحلة وقت اللعب.</small></div>
     <div class="card" id="resumeBox" hidden style="padding:14px 18px;margin-top:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><b>♻️ في لعبة ما خلصت:</b><span id="resumeTxt"></span><span style="flex:1"></span><button class="gbtn" id="resumeB">كمّل اللعبة</button><button class="wbtn" id="resumeNo">لأ، امسحها</button></div>
+    <div class="packsw" id="packSw"><b>📚 اللعبة:</b><button class="wbtn" data-pk="robo">🤖 روبوتيكا وميكروبيت</button><button class="wbtn" data-pk="py">🐍 بايثون للمبتدئين</button></div>
     <div class="presets"><b>⚡ جاهز:</b><button class="wbtn" data-preset="beg45">🎒 حصة 45 دقيقة (مبتدئين)</button><button class="wbtn" data-preset="double">⏰ حصة مزدوجة</button><button class="wbtn" data-preset="all">💪 الكل + حزمة التحدّي</button></div>
     <div class="stg" id="stgList"></div>
     <div class="opts">
@@ -788,7 +790,7 @@ function brand(){const py=PACK==='py';document.body.classList.toggle('py',py);do
 function setPack(pk){PACK=pk==='py'?'py':'robo';STAGES=PACK==='py'?STAGES_PY:STAGES_ROBO;brand()}
 brand();
 /* =================== networking =================== */
-const PREFIX='robo26-',VER='3.3';const BUILD='33';
+const PREFIX='robo26-',VER='3.4';const BUILD='34';
 const qs=new URLSearchParams(location.search);
 const SB_URL='https://rpedqhosvwoirhdwqbmk.supabase.co',SB_KEY='sb_publishable_EXXXKr9UWlVfJWb9V5DCTw_1seWi5Db';
 let SBC=null;function sbc(){if(!SBC)SBC=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false},realtime:{params:{eventsPerSecond:40}}});return SBC}
@@ -802,7 +804,7 @@ const PRESETS_ROBO={beg45:[0,2,3,5],double:[0,1,2,3,4,5,6,7,8],all:[0,1,2,3,4,5,
 const PRESETS_PY={beg45:[0,1,2,4],double:[0,1,2,3,4,5,6],all:[0,1,2,3,4,5,6,7,8]};
 const presets=()=>PACK==='py'?PRESETS_PY:PRESETS_ROBO;
 function hostSetup(){
-  show('sHSetup');
+  show('sHSetup');document.querySelectorAll('#packSw button').forEach(b=>{b.classList.toggle('pon',b.dataset.pk===PACK);b.onclick=()=>{if(b.dataset.pk===PACK)return;setPack(b.dataset.pk);document.querySelectorAll('[data-preset]').forEach(x=>x.classList.remove('pon'));hostSetup()}});
   $('stgList').innerHTML=STAGES.map((s,i)=>{const n=s.qs.length,g=s.qs.filter(q=>q.ty==='game').length;return `<label${s.challenge?' style="outline:3px dashed #ffb400"':''}><input type="checkbox" value="${i}" ${i<9?'checked':''}><span><b>${s.ic} ${i+1}. ${s.n}</b><small>${s.d} · ${n-g} أسئلة + ${g} ألعاب</small></span></label>`}).join('');
   const saved=loadHost();if(saved){$('resumeBox').hidden=false;$('resumeTxt').textContent=`رقم ${saved.pin} · ${Object.keys(saved.players).length} طلاب · سؤال ${Math.max(1,saved.pos+1)} من ${saved.seq.length}`}
 }
@@ -836,7 +838,7 @@ function openHostPeer(tries,pin,onOpen){
 function lobby(){
   H.phase='lobby';show('sHLobby');saveHost();
   const base=location.href.split('?')[0].split('#')[0].replace(/play\.html$/,'');const ps=qs.get('ps');
-  const pb=PACK==='py'?base.replace(/python\/?$/,'')+'python/':base;$('lkUrl').textContent=pb;H.link=pb+'?pin='+H.pin+'&v='+BUILD;
+  const pb=base.replace(/python\/?$/,'');$('lkUrl').textContent=pb;H.link=pb+'?pin='+H.pin+'&v='+BUILD;
   $('pinTxt').textContent=H.pin;renderLobby();music(true);
   try{if(typeof qrcode==='function'&&(/^https?:/.test(H.link)||qs.has('qrtest'))){const q=qrcode(0,'M');q.addData(H.link);q.make();const svg=q.createSvgTag({cellSize:4,margin:2,scalable:true});$('qrBox').innerHTML=svg+'<span>🔍 كبّر</span>';$('qrBox').hidden=false;$('qrBigImg').innerHTML=svg;$('qrBigPin').textContent=H.pin;$('qrBox').onclick=()=>{$('qrBig').hidden=false};$('qrClose').onclick=()=>{$('qrBig').hidden=true}}}catch(e){}
 }
@@ -1013,16 +1015,16 @@ function buildReport(){
 $('repBtn').onclick=buildReport;
 
 /* ---- host persistence (survives a refresh of the teacher's page) ---- */
-const HKEY=()=>PACK==='py'?'robo_host_py':'robo_host';
+const HKEY=()=>'robo_host';
 function saveHost(){if(SOLO||!H.pin)return;try{const pl={};for(const id in H.players){const p=H.players[id];pl[id]={id:p.id,tok:p.tok,name:p.name,score:p.score,streak:p.streak,ans:p.ans,team:p.team,st:p.st,bonus:p.bonus,kicked:p.kicked}}
-  ls.set(HKEY(),JSON.stringify({at:Date.now(),pin:H.pin,players:pl,order:H.order,stages:H.stages,seq:H.seq,pos:H.pos??-1,phase:H.phase,mul:H.mul,teams:H.teams,gift:H.gift,seen:H.seen,qlog:H.qlog}))}catch(e){}}
-function loadHost(){try{const s=JSON.parse(ls.get(HKEY())||'null');if(!s||Date.now()-s.at>3*3600e3||s.phase==='end'||s.phase==='setup')return null;return s}catch(e){return null}}
+  ls.set(HKEY(),JSON.stringify({at:Date.now(),pk:PACK,pin:H.pin,players:pl,order:H.order,stages:H.stages,seq:H.seq,pos:H.pos??-1,phase:H.phase,mul:H.mul,teams:H.teams,gift:H.gift,seen:H.seen,qlog:H.qlog}))}catch(e){}}
+function loadHost(){try{const s=JSON.parse(ls.get(HKEY())||'null');if(!s||Date.now()-s.at>3*3600e3||s.phase==='end'||s.phase==='setup')return null;if(s.pk&&s.pk!==PACK)setPack(s.pk);return s}catch(e){return null}}
 function clearHost(){try{localStorage.removeItem(HKEY())}catch(e){}}
 $('resumeB').onclick=()=>{const s=loadHost();if(!s)return;if(!hasPeer()){$('hErr').textContent='⚠️ مشكلة بالإنترنت';return}
   Object.assign(H,{players:{},order:s.order,stages:s.stages,seq:s.seq,mul:s.mul,teams:s.teams,gift:s.gift,seen:s.seen||{},qlog:s.qlog||{}});
   for(const id in s.players)H.players[id]=Object.assign({online:false},s.players[id]);
   $('resumeB').disabled=true;$('hErr').textContent='⏳ برجّع اللعبة…';
-  openHostPeer(0,s.pin,()=>{HN.all.push({k:'rejoin'});hflush();setTimeout(()=>{HN.all.push({k:'rejoin'});hflush()},3000);const base0=location.href.split('?')[0].replace(/play\.html$/,'');const base=PACK==='py'?base0.replace(/python\/?$/,'')+'python/':base0;H.link=base+'?pin='+H.pin;$('lkUrl').textContent=base;$('pinTxt').textContent=H.pin;
+  openHostPeer(0,s.pin,()=>{HN.all.push({k:'rejoin'});hflush();setTimeout(()=>{HN.all.push({k:'rejoin'});hflush()},3000);const base0=location.href.split('?')[0].replace(/play\.html$/,'');const base=base0.replace(/python\/?$/,'');H.link=base+'?pin='+H.pin;$('lkUrl').textContent=base;$('pinTxt').textContent=H.pin;
     if(s.phase==='lobby'||s.pos<0){lobby();return}
     $('jump').innerHTML='<option value="">↪ انتقل لمرحلة…</option>'+H.stages.map(si=>`<option value="${si}">${STAGES[si].ic} ${STAGES[si].n}</option>`).join('');
     show('sHGame');H.phase='reveal';const resumeAt=(s.phase==='q'||s.phase==='count'||s.phase==='intro'||s.phase==='gift')?s.pos-1:s.pos;H.pos=resumeAt;
