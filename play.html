@@ -6,7 +6,7 @@
 <title>تحدّي الروبوتيكا</title>
 <meta name="claude:search" content="مسابقة حيّة بالعربي عن الروبوتيكا والميكروبيت والذكاء الاصطناعي لصف كامل: المعلّم بيفتح لعبة برقم، والطلاب بيدخلوا بأساميهم من حواسيبهم وبيجاوبوا وبيلعبوا ألعاب صغيرة (متاهة روبوت، رسم ع شاشة LED، لمبات باينري، ذاكرة، سرعة ردّة فعل، صندوق مفاجئ). نقاط ع الصح والسرعة، فرق، ومنصّة أبطال وتقرير للمعلّم.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=JetBrains+Mono:wght@500;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--pur:#46178f;--pur2:#2a0b5e;--red:#e21b3c;--blue:#1368ce;--yel:#d89e00;--grn:#26890c;--ink:#1a1a2e;--gold:#ffb400;--pink:#ff2e88}
 *{box-sizing:border-box;min-width:0}
@@ -153,6 +153,37 @@ button:disabled{opacity:.5;cursor:default}
 .qrin{display:grid;gap:10px;justify-items:center;text-align:center}
 .qrq svg{width:min(70vh,86vw);height:auto;display:block}
 #qrBox svg{width:112px;height:112px}
+/* python pack */
+body.py{--pur:#16335f;--pur2:#0b1f40}
+body.py .logo small{color:#FFD43B}
+.pyc{background:#1e2233;color:#e6e9f2;border-radius:12px;padding:12px 16px 12px 10px;font:600 clamp(17px,2.3vw,25px)/1.55 'JetBrains Mono',Cairo,Consolas,monospace;text-align:left;direction:ltr;box-shadow:0 5px 0 rgba(0,0,0,.25);max-width:100%;overflow-x:auto;counter-reset:ln;display:grid;justify-items:start}
+.pyc .ln{white-space:pre;display:block;counter-increment:ln;padding-left:2.4em;position:relative}
+.pyc .ln::before{content:counter(ln);position:absolute;left:0;width:1.6em;text-align:right;color:#5d6685;font-weight:500}
+.pyc .kw{color:#c792ea;font-weight:800}.pyc .bi{color:#82aaff;font-weight:800}.pyc .s{color:#c3e88d}.pyc .n{color:#f78c6c}.pyc .cm{color:#7f8ea3;font-style:italic}.pyc .ob{color:#ffcb6b}.pyc .me{color:#89ddff}
+.pyout{background:#0c0f17;color:#7CFC9A;border-radius:12px;padding:10px 16px;font:700 clamp(17px,2.2vw,24px)/1.5 'JetBrains Mono',Cairo,monospace;direction:ltr;text-align:left;min-width:min(420px,100%);display:grid;justify-items:start;border:2px solid #2a3350}
+.pyout .ph{color:#8b95b5;font-size:.7em;font-weight:500}.pyout .ln{white-space:pre}
+.pyout.err{color:#ff8a8a;border-color:#5a2a2a}
+.oc{font-family:'JetBrains Mono',monospace;direction:ltr;unicode-bidi:isolate;background:rgba(0,0,0,.25);border-radius:6px;padding:2px 10px}
+.pyc .blank{display:inline-block;min-height:0;min-width:3.2em;padding:0 8px;margin:0 2px;background:#3b4466;color:#ffd43b;border:2px dashed #ffd43b;border-radius:6px;font:inherit;box-shadow:none;vertical-align:middle}
+.pyc .blank.on{border-style:solid;background:#ffd43b;color:#1a1a2e}
+.toks{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;direction:ltr}
+.toks button{min-height:60px;min-width:84px;font:800 24px 'JetBrains Mono',monospace;background:#fff;color:#1a1a2e}
+.toks button.used{opacity:.35}
+.bugc{gap:6px;padding:10px}
+.bugc .ln{width:100%;text-align:left;background:#2a3047;color:#e6e9f2;box-shadow:none;border-radius:8px;min-height:52px;font:inherit;padding:6px 12px 6px 2.6em}
+.bugc .ln::before{top:50%;transform:translateY(-50%);left:.5em}
+.bugc .ln.badl{background:#7a1f2b;outline:3px solid #ff5b6e}.bugc .ln.okl{background:#1f4d2c;opacity:.7}
+.bugc .ln.fixl{background:#1d6b35;outline:3px solid #6ee787;counter-increment:none}.bugc .ln.fixl::before{content:'✔';color:#b8ffca}
+.typ{display:flex;align-items:center;gap:8px;background:#1e2233;border-radius:12px;padding:8px 14px;width:min(560px,100%);direction:ltr;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.typ .pr{color:#7CFC9A;font:800 22px 'JetBrains Mono',monospace}
+.typ input{flex:1;background:transparent;border:0;outline:0;color:#fff;font:700 clamp(20px,3vw,28px) 'JetBrains Mono',Cairo,monospace;min-height:56px;direction:ltr;text-align:left}
+.tprompt{font-family:Cairo,sans-serif;font-weight:800;font-size:20px;text-align:center}
+.ord.code button{direction:ltr;text-align:left;font:700 20px 'JetBrains Mono',monospace;white-space:pre;background:#1e2233;color:#e6e9f2}
+.ord.code button b{background:#3b4466;color:#fff;font-family:Cairo,sans-serif}.ord.code button.sel b{background:#ffd43b;color:#1a1a2e}
+.prog.py{direction:ltr;flex-direction:column;align-items:flex-start;background:#1e2233;font-family:'JetBrains Mono',monospace}
+.prog.py span{background:none;color:#e6e9f2;padding:0 6px;font-family:'JetBrains Mono',monospace}.prog.py span.cur{background:#3b4466}
+.mbtns.py button{font-family:'JetBrains Mono',monospace;direction:ltr}
+.pyc bdi,.pyout bdi,.ord.code bdi{font-family:Cairo,sans-serif;font-weight:700}
 /* mini games */
 .gbox{display:grid;gap:12px;justify-items:center;width:100%}
 .gtag{background:var(--gold);color:var(--ink);border-radius:99px;padding:2px 14px;font-family:Cairo,sans-serif;font-weight:900}
@@ -230,7 +261,7 @@ button:disabled{opacity:.5;cursor:default}
 <section class="scr" id="sJoin">
   <div class="center">
     <div style="display:grid;gap:22px;justify-items:center;width:100%">
-      <div class="logo">🤖 تحدّي الروبوتيكا<small>ساعة الفايب كود · Ytek</small></div>
+      <div class="logo" id="brandJ">🤖 تحدّي الروبوتيكا<small>ساعة الفايب كود · Ytek</small></div>
       <div class="card joinbox" id="jStep1">
         <input id="jPin" inputmode="numeric" maxlength="6" placeholder="رقم اللعبة" autocomplete="off" aria-label="رقم اللعبة">
         <button class="dbtn" id="jNext">دخول</button>
@@ -241,8 +272,8 @@ button:disabled{opacity:.5;cursor:default}
         <button class="dbtn" id="jGo">يلا! ✔</button>
         <div class="err" id="jErr2"></div>
       </div>
-      <div style="opacity:.6;font-size:13px;direction:ltr">v3.2</div>
-      <div style="opacity:.6;font-size:13px">نسخة 3.2</div>
+      <div style="opacity:.6;font-size:13px;direction:ltr">v3.3</div>
+      <div style="opacity:.6;font-size:13px">نسخة 3.3</div>
       <button class="hostlink" id="toHost">👨‍🏫 أنا المعلّم: افتح لعبة جديدة</button>
     </div>
   </div>
@@ -306,7 +337,7 @@ button:disabled{opacity:.5;cursor:default}
   </div>
   <div class="lobbar">
     <div class="cnt">👤 <span id="lobCnt">0</span></div>
-    <div class="logo" style="font-size:clamp(26px,4vw,40px)">🤖 تحدّي الروبوتيكا</div>
+    <div class="logo" id="brandL" style="font-size:clamp(26px,4vw,40px)">🤖 تحدّي الروبوتيكا</div>
     <button class="wbtn" id="startG" style="font-size:22px;min-height:56px" disabled>ابدأ ▶</button>
   </div>
   <div class="names" id="lobNames"></div>
@@ -416,7 +447,7 @@ const BE=t=>`<div class="bigemoji">${t}</div>`;
 const BT=(t,s=64)=>`<div class="bigemoji" style="font-size:${s}px;direction:ltr">${t}</div>`;
 function lamps(bits,vals){return `<div style="display:flex;gap:14px;justify-content:center;direction:ltr">${[...bits].map((b,i)=>`<div style="text-align:center;font-family:Cairo,sans-serif;font-weight:900;font-size:22px"><div style="font-size:54px;${b==='1'?'':'filter:grayscale(1) brightness(.5)'}">💡</div>${vals[i]}</div>`).join('')}</div>`}
 const G=(o)=>Object.assign({ty:'game'},o);
-const STAGES=[
+const STAGES_ROBO=[
  {ic:'🌍',n:'عالم التكنولوجيا',d:'أسئلة سهلة للتسخين',qs:[
   {t:'شو معنى كلمة «روبوت» بالأصل؟',o:['شغل شاق','آلة حديد','إنسان ذكي','لعبة'],c:0,v:BE('🤖'),f:'الكلمة إجت من التشيكي «robota» يعني شغل شاق.',lv:2},
   {t:'الحاسوب بيفهم بالأصل بس رقمين: 0 و 1',ty:'tf',c:0,v:BT('0101',70),f:'كل صورة وصوت ولعبة بالآخر هي 0 و 1!',lv:1},
@@ -515,6 +546,128 @@ const STAGES=[
   G({g:'maze',t:'🕹️ متاهة الأبطال',mz:'m4',T:90,sol:'14 أمر',lv:3})
  ]}
 ];
+/* =================== PYTHON PACK =================== */
+const PYKW=/("[^"]*"|'[^']*'|#.*$|\b\d+(?:\.\d+)?\b|\b(?:for|in|if|elif|else|while|and|or|not|def|return|True|False)\b|\b(?:print|range|len|input|int|str)\b|\b[a-zA-Z_]\w*(?=\.)|\.\w+(?=\())/;
+function hl(line){let out='',s=String(line);while(s.length){const m=s.match(PYKW);if(!m){out+=esc(s);break}out+=esc(s.slice(0,m.index));const t=m[0];
+  let c=t[0]==='"'||t[0]==="'"?'s':t[0]==='#'?'cm':/^\d/.test(t)?'n':/^(print|range|len|input|int|str)$/.test(t)?'bi':t[0]==='.'?'me':/^[a-zA-Z_]\w*$/.test(t)&&!/^(for|in|if|elif|else|while|and|or|not|def|return|True|False)$/.test(t)?'ob':'kw';
+  out+=c==='s'?`<span class="s">${t[0]}<bdi>${esc(t.slice(1,-1))}</bdi>${t[0]}</span>`:c==='cm'?`<span class="cm"><bdi>${esc(t)}</bdi></span>`:`<span class="${c}">${esc(t)}</span>`;s=s.slice(m.index+t.length)}return out}
+const PY=(lines,cls='')=>`<div class="pyc ${cls}" dir="ltr">${lines.map(l=>`<span class="ln">${hl(l)||' '}</span>`).join('')}</div>`;
+const PYOUT=t=>`<div class="pyout" dir="ltr"><span class="ph">▶ Output</span>${String(t).split('\n').map(l=>`<span class="ln"><bdi>${esc(l)}</bdi></span>`).join('')}</div>`;
+function opsToPy(ops,ind=''){return ops.flatMap(o=>o[0]==='rep'?[ind+`for i in range(${o[1]}):`,...opsToPy(o[2],ind+'    ')]:[ind+{F:'robot.forward()',L:'robot.left()',R:'robot.right()'}[o]])}
+const pyNorm=s=>String(s).replace(/[“”„″«»]/g,'"').replace(/[‘’`´]/g,"'").replace(/\u200f|\u200e/g,'').trim();
+const PYCHK={
+  name:s=>{const m=s.match(/^print\s*\(\s*(["'])(.+?)\1\s*\)$/);return m?m[2]:null},
+  calc:s=>{const m=s.match(/^print\s*\(\s*(\d+)\s*\*\s*(\d+)\s*\)$/);return m&&((m[1]==='25'&&m[2]==='4')||(m[1]==='4'&&m[2]==='25'))?'100':null},
+  strmul:s=>{const m=s.match(/^print\s*\(\s*(["'])(.+?)\1\s*\*\s*3\s*\)$/)||s.match(/^print\s*\(\s*3\s*\*\s*(["'])(.+?)\1\s*\)$/);return m?m[2].repeat(3):null}
+};
+function pyDiag(s){if(!s)return 'اكتب إشي أوّل 🙂';if(/^Print/.test(s))return '❗ print بتنكتب بحروف صغيرة: print';if(!/^print/.test(s))return '❗ لازم تبلّش بـ print';if(!s.includes('('))return '❗ ناقصين الأقواس ( )';if(!/\)\s*$/.test(s))return '❗ ناقص قوس ) بالآخر';const dq=(s.match(/"/g)||[]).length,sq=(s.match(/'/g)||[]).length;if(dq%2||sq%2)return '❗ علامات " لازم تيجي زوج: وحدة بالأول ووحدة بالآخر';return '🤔 قريب! اقرأ السؤال كمان مرّة وجرّب'}
+Object.assign(REM,{
+ py_print:'🖨️ print( ) = «اطبع ع الشاشة». النص بنحطّه بين علامتين " "',
+ py_type:'⌨️ اكتب الكود بالضبط: حروف صغيرة، أقواس ( ) وعلامات " "',
+ py_bug:'🐞 في سطر واحد فيه غلط. لاقيه واضغط عليه!',
+ py_fill:'🧩 اضغط ع القطعة الصح عشان تعبّي الفراغ ___',
+ py_var:'📦 x = 5 يعني: حطّ 5 بصندوق اسمه x',
+ py_math:'➕ جمع · − طرح · * ضرب · / قسمة · والضرب قبل الجمع',
+ py_if:'🤔 if شرط: … إذا الشرط صح، بايثون بتنفّذ الأسطر اللي تحته',
+ py_indent:'↪️ المسافة بأول السطر (الإزاحة) بتحكي لبايثون شو «جوّا» الـif أو الـfor',
+ py_eq:'⚖️ = يعني «حطّ قيمة» · == يعني «هل بيساوي؟»',
+ py_for:'🔁 for i in range(3): بتعيد الأسطر اللي تحتها 3 مرات',
+ py_range:'🔢 range(4) = 0, 1, 2, 3 · بتبلّش من 0 وما بتوصل للـ4',
+ py_list:'📋 القائمة [ ] فيها كذا إشي، وأول عنصر رقمه 0 مش 1',
+ py_robot:'🤖 robot.forward() = تقدّم مربّع · robot.left() و robot.right() = لفّ مكانك',
+ py_maze:'🐍 ابني برنامج بايثون للروبوت بالأزرار، وبعدين ▶ شغّل',
+ py_order:'🧩 اضغط ع الأسطر بالترتيب الصح من فوق لتحت'
+});
+const CODE=t=>'CODE:'+t;
+const STAGES_PY=[
+ {ic:'🐍',n:'أهلا بايثون',d:'شو هي بايثون؟ تسخين سهل',qs:[
+  {t:'بايثون (Python) هي…',o:['لغة برمجة','لعبة فيديو','نوع حاسوب','برنامج رسم'],c:0,v:BE('🐍'),f:'بايثون من أشهر لغات البرمجة بالعالم، ومن أسهلها للمبتدئين.',lv:1},
+  {t:'وين بستعملوا بايثون؟',o:['بالذكاء الاصطناعي','بيوتيوب وإنستغرام','بالروبوتات','بكل هدول!'],c:3,v:BE('🌍'),f:'بايثون بتشغّل أجزاء من يوتيوب وإنستغرام، وهي اللغة رقم 1 بالذكاء الاصطناعي.',lv:1},
+  {t:'اسم «بايثون» إجا من برنامج كوميدي، مش من الثعبان',ty:'tf',c:0,v:BE('😂'),f:'المخترع «غيدو فان روسوم» سمّاها ع اسم برنامج كوميدي اسمه Monty Python.',lv:1},
+  G({g:'order',t:'🍵 البرنامج زي الوصفة: رتّب خطوات عمل الشاي',items:['اغلي المي','حط كيس الشاي بالكاسة','اسكب المي ع الكيس','استنّى دقيقتين','اشرب ☕'],T:40,sol:'اغلي ← حط الكيس ← اسكب ← استنّى ← اشرب',lv:1,rem:'order'}),
+  {t:'بايثون بتنفّذ هالكود…',o:['سطر ورا سطر من فوق لتحت','بشكل عشوائي','من تحت لفوق','بس آخر سطر'],c:0,T:25,v:PY(['print("1")','print("2")','print("3")']),f:'الحاسوب بيقرأ الكود بالترتيب، سطر سطر. عشان هيك الترتيب مهم!',lv:1},
+  G({g:'reflex',t:'⚡ مين أسرع من بايثون؟',T:20,sol:'اللي ردّة فعله أسرع',f:'بايثون بتنفّذ ملايين الأوامر بالثانية!',lv:1,rem:'reflex'}),
+  {t:'Print و print عند بايثون نفس الإشي',ty:'tf',c:1,T:25,v:PY(['Print("hi")   # ❌','print("hi")   # ✔']),f:'بايثون بتفرّق بين الحروف الكبيرة والصغيرة. لازم print بحروف صغيرة.',lv:2}
+ ]},
+ {ic:'🖨️',n:'أول أمر: print',d:'خلّي الحاسوب يحكي',qs:[
+  {t:'شو رح يطلع ع الشاشة؟',o:['مرحبا','"مرحبا"','print','ولا إشي'],c:0,T:25,v:PY(['print("مرحبا")']),f:'علامات " " ما بتنطبع: هي بس بتحكي لبايثون «هاد نص».',lv:1,rem:'py_print'},
+  G({g:'type',t:'⌨️ اكتب أول سطر بايثون إلك: خلّيه يطبع اسمك',ask:'اكتب أمر print بيطبع اسمك',ph:'print("...")',hint:'print("Sara")',chk:'name',T:60,sol:'print("اسمك")',lv:1,rem:'py_type'}),
+  {t:'شو رح يطلع؟',o:['5','2 + 3','"5"','23'],c:0,T:25,v:PY(['print(2 + 3)']),f:'بدون " " بايثون بتحسب: 2 + 3 = 5',lv:1},
+  {t:'وهلأ؟ (انتبه للعلامات)',o:['5','2 + 3','"2 + 3"','23'],c:1,T:25,v:PY(['print("2 + 3")']),f:'بين " " = نص، بينطبع زي ما هو بالضبط وما بينحسب.',lv:2},
+  G({g:'bug',t:'🐞 وين الغلط؟ اضغط ع السطر الغلط',code:['print("صباح الخير")','print("كيفك؟"','print("يلا نبرمج!")'],bad:1,fix:'print("كيفك؟")',why:'ناقص القوس ) بآخر السطر. كل قوس بينفتح لازم يتسكّر!',T:40,sol:'السطر 2: ناقص )',lv:1,rem:'py_bug'}),
+  {t:'كم سطر رح ينطبع ع الشاشة؟',ty:'num',c:3,T:25,v:PY(['print("🍎")','print("🍌")','print("🍇")']),f:'كل print بتطبع سطر جديد.',lv:1},
+  G({g:'fill',t:'🧩 كمّل الكود عشان يطبع: أنا بحب البرمجة',code:['___("أنا بحب البرمجة")'],opts:['print','show','say','write'],ans:['print'],out:'أنا بحب البرمجة',T:35,sol:'print',lv:1,rem:'py_fill'}),
+  {t:'أي سطر مكتوب صح؟',o:[CODE('print("hi")'),CODE('print(hi")'),CODE('Print("hi")'),CODE('print "hi"')],c:0,T:25,v:BE('🧐'),f:'print + أقواس ( ) + النص بين " ".',lv:2}
+ ]},
+ {ic:'📦',n:'المتغيّرات',d:'صناديق بنحط فيها أشياء',qs:[
+  {t:'شو رح يطلع؟',o:['7','x','"x"','غلط'],c:0,T:25,v:PY(['x = 7','print(x)']),f:'x صندوق، وجوّاه 7. print(x) بتطبع اللي جوّا الصندوق.',lv:1,rem:'py_var'},
+  {t:'شو رح يطلع؟',o:['أهلا ليان','أهلا name','name ليان','ليان'],c:0,T:30,v:PY(['name = "ليان"','print("أهلا", name)']),f:'الفاصلة , بتطبع الأشياء جنب بعض مع مسافة.',lv:2},
+  {t:'شو قيمة x بالآخر؟',ty:'num',c:9,T:25,v:PY(['x = 5','x = 9']),f:'الصندوق بيحمل قيمة وحدة: الجديدة بتمحي القديمة.',lv:1},
+  {t:'شو رح يطبع؟',ty:'num',c:15,T:30,v:PY(['score = 10','score = score + 5','print(score)']),f:'score = score + 5 يعني: خذ القيمة القديمة وزيدلها 5. هيك بنعدّ النقاط بالألعاب!',lv:2},
+  G({g:'fill',t:'🧩 حطّ 13 بصندوق age، وبعدين اطبعه',code:['age ___ 13','print(___)'],opts:['=','==','age','"age"'],ans:['=','age'],out:'13',T:45,sol:'age = 13 · print(age)',lv:2}),
+  {t:'اسم المتغيّر ممكن يبلّش برقم، زي 1name',ty:'tf',c:1,T:25,v:PY(['1name = "Ali"   # ❌','name1 = "Ali"   # ✔']),f:'اسم المتغيّر بيبلّش بحرف أو _ ، مش برقم.',lv:2},
+  G({g:'bug',t:'🐞 الكود لازم يطبع 10. وين الغلط؟',code:['a = 4','b = 6','print(a + c)'],bad:2,fix:'print(a + b)',why:'ما في متغيّر اسمه c! بدنا a + b',T:40,sol:'السطر 3: c بدل b',lv:2}),
+  {t:'شو رح يطبع؟ (سؤال ذكاء 🧠)',ty:'num',c:3,T:35,v:PY(['a = 3','b = a','a = 10','print(b)']),f:'b أخذ القيمة 3، وبضل 3 حتى لو a تغيّرت بعدين.',lv:3}
+ ]},
+ {ic:'➕',n:'بايثون آلة حاسبة',d:'حساب، ونصوص بتتجمّع',qs:[
+  {t:'شو رح يطبع؟',ty:'num',c:13,T:30,v:PY(['print(7 + 3 * 2)']),f:'الضرب قبل الجمع: 3 × 2 = 6، وبعدين 7 + 6 = 13',lv:2,rem:'py_math'},
+  {t:'وهلأ مع الأقواس؟',ty:'num',c:20,T:30,v:PY(['print((7 + 3) * 2)']),f:'الأقواس أوّل: 10 × 2 = 20',lv:1},
+  {t:'شو رح يطبع؟ 😄',o:['hahaha','ha3','ha ha ha','غلط'],c:0,T:25,v:PY(['print("ha" * 3)']),f:'نص × رقم = النص بيتكرّر!',lv:1},
+  {t:'شو رح يطبع؟',o:['كرةقدم','كرة قدم','كرة+قدم','غلط'],c:0,T:25,v:PY(['print("كرة" + "قدم")']),f:'+ بين نصّين بيلزقهم ببعض، بدون مسافة.',lv:2},
+  G({g:'type',t:'⌨️ خلّي بايثون يحسبلك 25 × 4',ask:'اكتب أمر print بيحسب 25 ضرب 4 (الضرب بايثون = *)',ph:'print(...)',hint:'print(25 * 4)',chk:'calc',T:60,sol:'print(25 * 4) ← 100',lv:1,rem:'py_type'}),
+  {t:'** يعني «قوّة». شو رح يطبع؟',ty:'num',c:8,T:30,v:PY(['print(2 ** 3)']),f:'2 × 2 × 2 = 8',lv:2},
+  {t:'17 حبّة شوكولاتة لـ 5 أصحاب. كم بضل؟',o:['2','3','3.4','12'],c:0,T:30,v:PY(['print(17 % 5)']),f:'% = الباقي من القسمة: كل واحد 3 حبّات، وبضل 2.',lv:3},
+  {t:'هالكود بيطبع 5.0 مش 5',ty:'tf',c:0,T:25,v:PY(['print(10 / 2)']),f:'القسمة / ببايثون بتعطي دايماً رقم عشري.',lv:3}
+ ]},
+ {ic:'🤔',n:'القرارات: if',d:'خلّي البرنامج يفكّر ويقرّر',qs:[
+  {t:'شو رح يطبع؟',o:['إعدادي 🎒','ابتدائي 🧸','الاثنين','ولا إشي'],c:0,T:30,v:PY(['age = 13','if age >= 12:','    print("إعدادي 🎒")','else:','    print("ابتدائي 🧸")']),f:'13 أكبر أو بيساوي 12 ← الشرط صح ← بينفّذ اللي تحت الـif.',lv:1,rem:'py_if'},
+  {t:'شو رح يطلع؟',o:['«حامي!» وبعدين «باي»','بس «حامي!»','بس «باي»','ولا إشي'],c:0,T:30,v:PY(['temp = 35','if temp > 30:','    print("حامي! 🥵")','print("باي")']),f:'print("باي") مش مزاحة لجوّا، فبتنطبع دايماً.',lv:2,rem:'py_indent'},
+  {t:'ببايثون: == يعني «هل بيساوي؟» و = يعني «حطّ قيمة»',ty:'tf',c:0,T:25,v:BT('=   ≠   ==',64),lv:1,rem:'py_eq'},
+  G({g:'fill',t:'🧩 إذا العلامة أكبر من 90، اطبع ممتاز',code:['grade = 95','if grade ___ 90___','    print("ممتاز ⭐")'],opts:['>','<',':',';'],ans:['>',':'],out:'ممتاز ⭐',T:45,sol:'if grade > 90:',lv:2}),
+  G({g:'bug',t:'🐞 وين الغلط؟',code:['x = 8','if x > 5','    print("كبير")'],bad:1,fix:'if x > 5:',why:'ناقصة النقطتين : بآخر سطر الـif',T:40,sol:'السطر 2: ناقصة :',lv:2}),
+  {t:'شو رح يطبع؟',o:['ممنوع 🔒','أهلا 🔓','1234','غلط'],c:0,T:30,v:PY(['password = "1234"','if password == "abcd":','    print("أهلا 🔓")','else:','    print("ممنوع 🔒")']),f:'"1234" مش بيساوي "abcd" ← بيروح ع الـelse.',lv:2},
+  {t:'x = 0. شو رح يطبع؟',o:['صفر','موجب','سالب','ولا إشي'],c:0,T:35,v:PY(['if x > 0:','    print("موجب")','elif x < 0:','    print("سالب")','else:','    print("صفر")']),f:'elif = «وإلا إذا». ولا شرط صح ← else.',lv:3}
+ ]},
+ {ic:'🔁',n:'التكرار: for',d:'خلّي الحاسوب يشتغل عنك',qs:[
+  {t:'كم مرّة رح ينطبع 👋؟',ty:'num',c:3,T:25,v:PY(['for i in range(3):','    print("👋")']),f:'range(3) ← 3 لفّات.',lv:1,rem:'py_for'},
+  {t:'شو رح يطبع؟',o:['0 1 2 3','1 2 3 4','0 1 2 3 4','4'],c:0,T:30,v:PY(['for i in range(4):','    print(i)']),f:'range بتبلّش من 0، وبتوقّف قبل الـ4.',lv:2,rem:'py_range'},
+  {t:'كم سطر رح ينطبع كلّه؟',ty:'num',c:6,T:30,v:PY(['for i in range(5):','    print("يلا")','print("خلصنا")']),f:'«يلا» 5 مرات + «خلصنا» مرّة وحدة (لأنها مش مزاحة) = 6',lv:2},
+  G({g:'order',code:true,t:'🧩 رتّب الكود: عدّاد بيعدّ لـ 3 وبيطبع النتيجة',items:['count = 0','for i in range(3):','    count = count + 1','print(count)'],T:50,sol:'count = 0 ← for ← count + 1 ← print',lv:2,rem:'py_order'}),
+  G({g:'type',t:'⌨️ تحدّي: اطبع «بايثون» 3 مرات بسطر واحد!',ask:'تلميح: تذكّر إنّه نص × رقم بيكرّر النص',ph:'print(...)',hint:'print("بايثون" * 3)',chk:'strmul',T:60,sol:'print("بايثون" * 3)',lv:2}),
+  {t:'شو رح يطبع؟',ty:'num',c:10,T:40,v:PY(['total = 0','for i in range(1, 5):','    total = total + i','print(total)']),f:'1 + 2 + 3 + 4 = 10',lv:3},
+  {t:'range(1, 4) بتعطي: 1, 2, 3, 4',ty:'tf',c:1,T:25,v:BT('range(1, 4)',56),f:'بتعطي 1, 2, 3 بس: الرقم الأخير ما بيدخل.',lv:2}
+ ]},
+ {ic:'🤖',n:'روبوت بايثون',d:'برمج الروبوت بكود حقيقي',qs:[
+  {t:'وين رح يوقف الروبوت؟',ty:'robot',py:1,s:[4,2],d:0,ops:['F','F','F'],T:25,seed:3,lv:1,rem:'py_robot'},
+  G({g:'maze',py:1,t:'🐍 اكتب برنامج بايثون يوصّل الروبوت للبيت 🏠',mz:'m1',T:55,sol:'forward · left · forward · forward',lv:1,rem:'py_maze'}),
+  {t:'وين رح يوقف الروبوت؟',ty:'robot',py:1,s:[4,3],d:0,ops:[['rep',4,['F']]],T:30,seed:9,lv:2},
+  {t:'وين رح يوقف الروبوت؟',ty:'robot',py:1,s:[4,1],d:0,ops:['F','F','R','F','F'],T:30,seed:5,lv:2},
+  G({g:'maze',py:1,t:'🐍 متاهة ثانية: برمج الروبوت للبيت',mz:'m2',T:65,sol:'7 أوامر',lv:2}),
+  {t:'وين رح يوقف الروبوت؟',ty:'robot',py:1,s:[4,3],d:0,ops:[['rep',2,['F','F','L']]],T:40,seed:13,lv:3}
+ ]},
+ {ic:'📋',n:'القوائم',d:'كذا إشي بصندوق واحد',qs:[
+  {t:'شو رح يطبع؟',o:['🍎','🍌','🍇','غلط'],c:0,T:30,v:PY(['fruits = ["🍎", "🍌", "🍇"]','print(fruits[0])']),f:'بايثون بتعدّ من 0! أول عنصر رقمه 0.',lv:1,rem:'py_list'},
+  {t:'وهلأ؟',o:['🍇','🍌','🍎','غلط'],c:0,T:30,v:PY(['fruits = ["🍎", "🍌", "🍇"]','print(fruits[2])']),f:'0 ← 🍎 · 1 ← 🍌 · 2 ← 🍇',lv:2},
+  {t:'شو رح يطبع؟',ty:'num',c:4,T:30,v:PY(['team = ["سارة", "علي", "ريم", "آدم"]','print(len(team))']),f:'len = كم عنصر بالقائمة.',lv:1},
+  {t:'شو رح يطبع؟',o:[CODE('[3, 1, 2, 5]'),CODE('[5, 3, 1, 2]'),CODE('[1, 2, 3, 5]'),CODE('[3, 1, 2]')],c:0,T:30,v:PY(['nums = [3, 1, 2]','nums.append(5)','print(nums)']),f:'append بتزيد عنصر بآخر القائمة.',lv:2},
+  G({g:'bug',t:'🐞 وين الغلط؟',code:['colors = ["أحمر", "أزرق"]','print(colors[0])','print(colors[2])'],bad:2,fix:'print(colors[1])',why:'في عنصرين بس: رقمهم 0 و 1. ما في رقم 2!',T:45,sol:'السطر 3: ما في colors[2]',lv:2}),
+  {t:'شو آخر رقم بينطبع؟',ty:'num',c:60,T:35,v:PY(['for x in [2, 4, 6]:','    print(x * 10)']),f:'20 ثم 40 ثم 60',lv:2}
+ ]},
+ {ic:'🏆',n:'التحدّي النهائي',d:'نقاط مضاعفة ×2 🔥',x2:true,qs:[
+  {t:'شو رح يطبع؟',o:['زوجي','فردي','4','غلط'],c:0,T:35,v:PY(['x = 4','if x % 2 == 0:','    print("زوجي")','else:','    print("فردي")']),f:'4 % 2 = 0 ← ما في باقي ← زوجي.',lv:2},
+  {t:'شو رح يطبع؟',ty:'num',c:16,T:40,v:PY(['n = 1','for i in range(4):','    n = n * 2','print(n)']),f:'1 ← 2 ← 4 ← 8 ← 16',lv:3},
+  G({g:'fill',t:'🧩 كمّل الكود عشان يطبع 🐍 خمس مرات',code:['for i in ___(5)___','    print("🐍")'],opts:['range','len','print',':'],ans:['range',':'],out:'🐍\n🐍\n🐍\n🐍\n🐍',T:45,sol:'for i in range(5):',lv:2}),
+  G({g:'maze',py:1,t:'🐍 المتاهة الكبيرة! انتبه للطريق المسدود',mz:'m3',T:80,sol:'10 أوامر',lv:3}),
+  G({g:'bug',t:'🐞 وين الغلط؟',code:['name = "ريم"','print("أهلا " + Name)'],bad:1,fix:'print("أهلا " + name)',why:'Name غير name: بايثون بتفرّق بين الكبير والصغير',T:45,sol:'السطر 2: Name ← name',lv:3}),
+  {t:'شو رح يطبع؟',ty:'num',c:6,T:30,v:PY(['word = "PYTHON"','print(len(word))']),f:'len بتعدّ الحروف كمان: P-Y-T-H-O-N = 6',lv:2},
+  G({g:'order',code:true,t:'🧩 رتّب البرنامج: بيفحص العمر وبيقرّر',items:['age = 14','if age >= 13:','    print("مسموح ✅")','else:','    print("بعد شوي ⏳")'],T:55,sol:'age ← if ← print ← else ← print',lv:3}),
+  {t:'شو رح يطبع؟',ty:'num',c:12,T:40,v:PY(['a = 2','b = 3','if a * b > 5:','    a = a + 10','print(a)']),f:'2 × 3 = 6 أكبر من 5 ← a تصير 12',lv:3}
+ ]}
+];
+
+const PACKQ=new URLSearchParams(location.search);
+let PACK=/^py/i.test(PACKQ.get('pack')||'')||/\/python\/?/.test(location.pathname)?'py':'robo';
+let STAGES=PACK==='py'?STAGES_PY:STAGES_ROBO;
 const MZ={
  m1:{m:["#####","##G##","##.##","#S.##","#####"],d:1},
  m2:{m:["G.###","#.###","#..S#","#####","#####"],d:3},
@@ -534,14 +687,17 @@ function hostGameVis(q){
   if(q.g==='led')return `<div class="gbox">${tag}${LED(IMG[q.img],24)}</div>`;
   if(q.g==='bits')return `<div class="gbox">${tag}<div class="bigemoji" style="font-size:90px">${q.n}</div><div style="direction:ltr;font-size:22px">${[128,64,32,16,8,4,2,1].slice(8-(q.w||8)).join(' · ')}</div></div>`;
   if(q.g==='maze')return `<div class="gbox">${tag}${mazeSVG(q.mz,mazeStart(q.mz))}</div>`;
-  if(q.g==='order')return `<div class="gbox">${tag}<div class="ord">${shuf(q.items,q.items.length*7).map(x=>`<button tabindex="-1"><b>?</b>${esc(x)}</button>`).join('')}</div></div>`;
+  if(q.g==='fill')return `<div class="gbox">${tag}${PY(q.code)}</div>`;
+  if(q.g==='bug')return `<div class="gbox">${tag}${PY(q.code)}<div style="font-size:22px">🐞 في سطر غلط… مين بيلاقيه أوّل؟</div></div>`;
+  if(q.g==='type')return `<div class="gbox">${tag}<div class="bigemoji">⌨️</div><div style="font-size:22px">${esc(q.ask||'')}</div></div>`;
+  if(q.g==='order')return `<div class="gbox">${tag}<div class="ord${q.code?' code':''}">${shuf(q.items,q.items.length*7).map(x=>`<button tabindex="-1"><b>?</b>${esc(x)}</button>`).join('')}</div></div>`;
   if(q.g==='simon')return `<div class="gbox">${tag}${LED(IMG.arrowN,24)}<div style="font-size:22px">${q.len} أسهم ورا بعض: مين بيحفظهم؟</div></div>`;
   if(q.g==='reflex')return `<div class="gbox">${tag}<div class="bigemoji">⚡🟢</div></div>`;
 }
 /* normalize */
-STAGES.forEach((s,si)=>s.qs.forEach((q,qi)=>{q.ty=q.ty||'mcq';q.lv=q.lv||1;if(q.ty==='game'){q.o=[];q.v=hostGameVis(q)}if(q.ty==='tf')q.o=TF;if(q.ty==='robot'){const r=robotQ(q);q.cells=r.cells;q.c=r.correct;q.o=['','','',''];q.v=`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:center">${robotGrid(q,q.cells)}${codeV(opsToBlocks(q.ops))}</div>`}q.T=q.T||20;q.key=si+'_'+qi}));
+[STAGES_ROBO,STAGES_PY].forEach((PK,pk)=>PK.forEach((s,si)=>s.qs.forEach((q,qi)=>{q.ty=q.ty||'mcq';q.lv=q.lv||1;if(q.ty==='game'){q.o=[];q.v=hostGameVis(q)}if(q.ty==='tf')q.o=TF;if(q.ty==='robot'){const r=robotQ(q);q.cells=r.cells;q.c=r.correct;q.o=['','','',''];q.v=`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:center">${robotGrid(q,q.cells)}${q.py?PY(opsToPy(q.ops)):codeV(opsToBlocks(q.ops))}</div>`}q.T=q.T||20;q.key=(pk?'p':'')+si+'_'+qi})));
 
-const optHTML=(q,i)=>{const o=q.o[i];if(q.ty==='robot')return `<span>${['عند المثلث','عند المعيّن','عند الدائرة','عند المربّع'][i]}</span>`;if(o&&o.startsWith('LED:'))return LED(IMG[o.slice(4)],10);return `<span>${esc(o)}</span>`};
+const optHTML=(q,i)=>{const o=q.o[i];if(q.ty==='robot')return `<span>${['عند المثلث','عند المعيّن','عند الدائرة','عند المربّع'][i]}</span>`;if(o&&o.startsWith('LED:'))return LED(IMG[o.slice(4)],10);if(o&&o.startsWith('CODE:'))return `<span class="oc">${esc(o.slice(5))}</span>`;return `<span>${esc(o)}</span>`};
 
 /* =================== player mini games =================== */
 function mountGame(q,box,done){
@@ -554,9 +710,9 @@ function mountGame(q,box,done){
     box.querySelectorAll('.bits button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;on[i]=!on[i];b.classList.toggle('on',on[i]);tone(on[i]?800:420,.05,'triangle',.04);const sum=V.reduce((a,v,k)=>a+(on[k]?v:0),0);box.querySelector('#gSum').textContent=sum;msg(sum>q.n?'كثير! طفّي وحدة 🙃':'');if(sum===q.n)ok()});return}
   if(q.g==='maze'){const M=MZ[q.mz].m;let prog=[],running=false;
     const draw=(rob)=>{box.querySelector('#gMz').innerHTML=mazeSVG(q.mz,rob)};
-    const lab={F:'⬆ تقدّم',L:'↺ يسار',R:'↻ يمين'};
-    const showP=(hi=-1)=>{box.querySelector('.prog').innerHTML=prog.length?prog.map((x,i)=>`<span class="${i===hi?'cur':''}">${i+1}. ${lab[x]}</span>`).join(''):'<i style="opacity:.7">البرنامج فاضي: زيد أوامر ⬇</i>'};
-    box.innerHTML=`<div class="gbox"><div id="gMz"></div><div class="prog"></div><div class="mbtns"><button class="mv1" data-c="F">⬆ تقدّم</button><button class="mv1" data-c="L">↺ لفّ يسار</button><button class="mv1" data-c="R">↻ لفّ يمين</button><button class="wbtn" data-c="X">⌫</button><button class="run1" data-c="RUN">▶ شغّل</button></div><div class="gmsg"></div></div>`;
+    const lab=q.py?{F:'robot.forward()',L:'robot.left()',R:'robot.right()'}:{F:'⬆ تقدّم',L:'↺ يسار',R:'↻ يمين'};
+    const showP=(hi=-1)=>{box.querySelector('.prog').innerHTML=prog.length?prog.map((x,i)=>(q.py?`<span class="${i===hi?'cur':''}">${lab[x]}</span>`:`<span class="${i===hi?'cur':''}">${i+1}. ${lab[x]}</span>`)).join(''):'<i style="opacity:.7">البرنامج فاضي: زيد أوامر ⬇</i>'};const pyB=q.py;
+    box.innerHTML=`<div class="gbox"><div id="gMz"></div><div class="prog${pyB?' py':''}"></div><div class="mbtns${pyB?' py':''}"><button class="mv1" data-c="F">${pyB?'forward()':'⬆ تقدّم'}</button><button class="mv1" data-c="L">${pyB?'left()':'↺ لفّ يسار'}</button><button class="mv1" data-c="R">${pyB?'right()':'↻ لفّ يمين'}</button><button class="wbtn" data-c="X">⌫</button><button class="run1" data-c="RUN">▶ شغّل</button></div><div class="gmsg"></div></div>`;
     draw(mazeStart(q.mz));showP();
     box.querySelectorAll('.mbtns button').forEach(b=>b.onclick=()=>{if(running||fin)return;const c=b.dataset.c;
       if(c==='X'){prog.pop();showP();return}
@@ -572,7 +728,7 @@ function mountGame(q,box,done){
         setTimeout(step,380)};
       step()});return}
   if(q.g==='order'){const items=shuf(q.items,q.items.length*7);let seq=[];
-    box.innerHTML=`<div class="gbox"><div class="ord">${items.map((x,i)=>`<button data-i="${i}"><b></b>${esc(x)}</button>`).join('')}</div><div class="gmsg">اضغط بالترتيب الصح</div></div>`;
+    box.innerHTML=`<div class="gbox"><div class="ord${q.code?' code':''}">${items.map((x,i)=>`<button data-i="${i}"><b></b>${esc(x)}</button>`).join('')}</div><div class="gmsg">اضغط بالترتيب الصح</div></div>`;
     const bs=[...box.querySelectorAll('.ord button')];
     bs.forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(seq.includes(i))return;seq.push(i);b.classList.add('sel');b.querySelector('b').textContent=seq.length;tone(500+seq.length*80,.05,'triangle',.04);
       if(seq.length===items.length){if(seq.every((ix,k)=>items[ix]===q.items[k]))ok();else{msg('❌ الترتيب مش صح. جرّب كمان!');tone(160,.3,'sawtooth',.04);box.querySelector('.ord').classList.add('shake');setTimeout(()=>{seq=[];bs.forEach(x=>{x.classList.remove('sel');x.querySelector('b').textContent=''});box.querySelector('.ord')?.classList.remove('shake')},550)}}});return}
@@ -582,6 +738,25 @@ function mountGame(q,box,done){
     let i=0;const flash=()=>{if(i>=seq.length){led.style.opacity=.25;led.style.transform='';msg('🎯 هلأ دورك: أعد الأسهم بالترتيب');btns.forEach(b=>b.disabled=false);inp=true;return}led.style.opacity=1;led.style.transform=`rotate(${rot[seq[i]]}deg)`;tone([523,659,784,988][seq[i]],.25,'triangle',.06);setTimeout(()=>{led.style.opacity=.15;setTimeout(()=>{i++;flash()},250)},650)};
     setTimeout(flash,700);
     btns.forEach(b=>b.onclick=()=>{if(!inp||fin)return;const d=+b.dataset.d;tone([523,659,784,988][d],.15,'triangle',.06);if(d!==seq[k]){msg('❌ غلط! كان '+seq.map(x=>ar[x]).join(' '));setTimeout(bad,900);inp=false;return}k++;msg('✔ '+k+' من '+seq.length);if(k===seq.length)ok()});return}
+  if(q.g==='fill'){const nb=q.ans.length;let cur=Array(nb).fill(null);const toks=shuf(q.opts,q.opts.length*5+nb);
+    box.innerHTML=`<div class="gbox"><div class="pyc" dir="ltr" id="gCode"></div><div class="toks">${toks.map((t,i)=>`<button data-t="${i}">${esc(t)}</button>`).join('')}</div><div id="gOut"></div><div class="gmsg">اضغط ع القطعة الصح عشان تعبّي الفراغ</div></div>`;
+    const render=()=>{let k=0;box.querySelector('#gCode').innerHTML=q.code.map(l=>`<span class="ln">${l.split('___').map((part,pi,arr)=>hl(part)+(pi<arr.length-1?(()=>{const i=k++;return `<button class="blank${cur[i]!=null?' on':''}" data-b="${i}">${cur[i]!=null?esc(cur[i]):'___'}</button>`})():'')).join('')}</span>`).join('');
+      box.querySelectorAll('.blank').forEach(b=>b.onclick=()=>{if(fin)return;cur[+b.dataset.b]=null;render()})};
+    render();
+    box.querySelectorAll('.toks button').forEach(b=>b.onclick=()=>{if(fin)return;const i=cur.indexOf(null);if(i<0)return;cur[i]=toks[+b.dataset.t];tone(600+i*90,.05,'triangle',.04);render();
+      if(cur.every(x=>x!=null)){if(cur.every((x,k)=>x===q.ans[k])){fin=true;box.querySelector('#gOut').innerHTML=PYOUT(q.out);msg('✔ الكود اشتغل!');sfx.ok&&tone(880,.12,'triangle',.06);setTimeout(()=>done('ok'),1100)}
+        else{msg('❌ في قطعة مش بمحلّها. جرّب كمان!');tone(160,.3,'sawtooth',.04);const c=box.querySelector('#gCode');c.classList.add('shake');setTimeout(()=>{c.classList.remove('shake');cur=Array(nb).fill(null);render()},600)}}});return}
+  if(q.g==='bug'){box.innerHTML=`<div class="gbox"><div class="pyc bugc" dir="ltr">${q.code.map((l,i)=>`<button class="ln" data-i="${i}">${hl(l)}</button>`).join('')}</div><div class="gmsg">🐞 اضغط ع السطر اللي فيه الغلط</div></div>`;
+    box.querySelectorAll('.bugc .ln').forEach(b=>b.onclick=()=>{if(fin)return;const i=+b.dataset.i;
+      if(i===q.bad){fin=true;b.classList.add('badl');b.insertAdjacentHTML('afterend',`<div class="ln fixl">${hl(q.fix)}</div>`);box.querySelectorAll('.bugc button').forEach(x=>x.disabled=true);msg('✔ لقيته! '+q.why);tone(880,.12,'triangle',.06);setTimeout(()=>done('ok'),1600)}
+      else{b.classList.add('okl');b.disabled=true;msg('👍 هاد السطر سليم. دوّر كمان!');tone(300,.12,'triangle',.04)}});return}
+  if(q.g==='type'){let tries=0;
+    box.innerHTML=`<div class="gbox"><div class="tprompt">${esc(q.ask||'')}</div><div class="typ" dir="ltr"><span class="pr">&gt;&gt;&gt;</span><input id="gTy" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${esc(q.ph||'')}" aria-label="اكتب الكود"></div><button class="run1" id="gTyGo" style="min-height:58px;font-size:22px">▶ شغّل</button><div id="gOut"></div><div class="gmsg"></div></div>`;
+    const inp=box.querySelector('#gTy');setTimeout(()=>inp.focus(),80);
+    const go=()=>{if(fin)return;const s=pyNorm(inp.value);const r=s?PYCHK[q.chk](s):null;
+      if(r!=null){fin=true;inp.disabled=true;box.querySelector('#gOut').innerHTML=PYOUT(r);msg('🎉 أول كود إلك اشتغل!');tone(880,.12,'triangle',.06);setTimeout(()=>done('ok'),1300);return}
+      tries++;box.querySelector('#gOut').innerHTML=`<div class="pyout err"><span class="ph">⚠ Error</span><span class="ln">SyntaxError 😅</span></div>`;msg(pyDiag(s)+(tries>=2&&q.hint?' · مثال: '+q.hint:''));tone(160,.3,'sawtooth',.04);const t=box.querySelector('.typ');t.classList.add('shake');setTimeout(()=>t.classList.remove('shake'),400)};
+    box.querySelector('#gTyGo').onclick=go;inp.addEventListener('keydown',e=>{if(e.key==='Enter')go()});return}
   if(q.g==='reflex'){let t0=0,state='wait',to;
     box.innerHTML=`<div class="gbox"><div class="reflex" id="gRx" role="button" tabindex="0"></div><div class="gmsg"></div></div>`;
     const el=box.querySelector('#gRx');
@@ -606,8 +781,14 @@ const BAD_LONG=['شرموط','منيوك','قحبه','قحبة','زبالة','ز
 const BAD_TOKEN=['كس','زب','ass','כוס','זין'];
 function badName(n){const t=String(n).toLowerCase().replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا');const z=t.replace(/[\s._\-*0-9]+/g,'');if(BAD_LONG.some(w=>z.includes(w)))return true;return t.split(/[\s._\-]+/).some(tok=>BAD_TOKEN.includes(tok))}
 
+/* =================== pack branding =================== */
+function brand(){const py=PACK==='py';document.body.classList.toggle('py',py);document.title=py?'تحدّي البايثون 🐍':'تحدّي الروبوتيكا';
+  $('brandJ').innerHTML=py?'🐍 تحدّي البايثون<small>تعلّم بايثون وإنت بتلعب · Ytek</small>':'🤖 تحدّي الروبوتيكا<small>ساعة الفايب كود · Ytek</small>';
+  $('brandL').textContent=py?'🐍 تحدّي البايثون':'🤖 تحدّي الروبوتيكا';const pa=document.querySelector('[data-preset="all"]');if(pa)pa.textContent=py?'💪 كل المراحل':'💪 الكل + حزمة التحدّي'}
+function setPack(pk){PACK=pk==='py'?'py':'robo';STAGES=PACK==='py'?STAGES_PY:STAGES_ROBO;brand()}
+brand();
 /* =================== networking =================== */
-const PREFIX='robo26-',VER='3.2';const BUILD='32';
+const PREFIX='robo26-',VER='3.3';const BUILD='33';
 const qs=new URLSearchParams(location.search);
 const SB_URL='https://rpedqhosvwoirhdwqbmk.supabase.co',SB_KEY='sb_publishable_EXXXKr9UWlVfJWb9V5DCTw_1seWi5Db';
 let SBC=null;function sbc(){if(!SBC)SBC=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false},realtime:{params:{eventsPerSecond:40}}});return SBC}
@@ -617,7 +798,9 @@ const TEAMS=[['🔴','الأحمر','#e21b3c'],['🔵','الأزرق','#1368ce']
 
 /* =================== HOST =================== */
 const H={peer:null,pin:'',players:{},conns:{},order:[],cur:null,phase:'setup',timer:0,paused:false,tLeft:0,stages:[],seq:[],seen:{},teams:0,gift:true,qlog:{}};
-const PRESETS={beg45:[0,2,3,5],double:[0,1,2,3,4,5,6,7,8],all:[0,1,2,3,4,5,6,7,8,9]};
+const PRESETS_ROBO={beg45:[0,2,3,5],double:[0,1,2,3,4,5,6,7,8],all:[0,1,2,3,4,5,6,7,8,9]};
+const PRESETS_PY={beg45:[0,1,2,4],double:[0,1,2,3,4,5,6],all:[0,1,2,3,4,5,6,7,8]};
+const presets=()=>PACK==='py'?PRESETS_PY:PRESETS_ROBO;
 function hostSetup(){
   show('sHSetup');
   $('stgList').innerHTML=STAGES.map((s,i)=>{const n=s.qs.length,g=s.qs.filter(q=>q.ty==='game').length;return `<label${s.challenge?' style="outline:3px dashed #ffb400"':''}><input type="checkbox" value="${i}" ${i<9?'checked':''}><span><b>${s.ic} ${i+1}. ${s.n}</b><small>${s.d} · ${n-g} أسئلة + ${g} ألعاب</small></span></label>`}).join('');
@@ -625,7 +808,7 @@ function hostSetup(){
 }
 $('toHost').onclick=()=>{hostSetup()};
 try{if(window.top!==window)$('frameNote').hidden=false}catch(e){$('frameNote').hidden=false}
-document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{const p=PRESETS[b.dataset.preset];document.querySelectorAll('#stgList input').forEach(i=>i.checked=p.includes(+i.value));document.querySelectorAll('[data-preset]').forEach(x=>x.classList.toggle('pon',x===b))});
+document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{const p=presets()[b.dataset.preset];document.querySelectorAll('#stgList input').forEach(i=>i.checked=p.includes(+i.value));document.querySelectorAll('[data-preset]').forEach(x=>x.classList.toggle('pon',x===b))});
 $('selAll').onclick=()=>{const all=[...document.querySelectorAll('#stgList input')];const on=!all.filter(i=>+i.value<9).every(i=>i.checked);all.forEach(i=>{if(+i.value<9)i.checked=on})};
 function readSetup(){const sel=[...document.querySelectorAll('#stgList input:checked')].map(i=>+i.value);H.stages=sel;H.mul=+$('tMul').value;musOn=$('mus').value==='1';H.teams=+$('teamsSel').value;H.gift=$('giftSel').value==='1';return sel.length>0}
 $('mkGame').onclick=()=>{
@@ -653,7 +836,7 @@ function openHostPeer(tries,pin,onOpen){
 function lobby(){
   H.phase='lobby';show('sHLobby');saveHost();
   const base=location.href.split('?')[0].split('#')[0].replace(/play\.html$/,'');const ps=qs.get('ps');
-  $('lkUrl').textContent=base;H.link=base+'?pin='+H.pin+'&v='+BUILD;
+  const pb=PACK==='py'?base.replace(/python\/?$/,'')+'python/':base;$('lkUrl').textContent=pb;H.link=pb+'?pin='+H.pin+'&v='+BUILD;
   $('pinTxt').textContent=H.pin;renderLobby();music(true);
   try{if(typeof qrcode==='function'&&(/^https?:/.test(H.link)||qs.has('qrtest'))){const q=qrcode(0,'M');q.addData(H.link);q.make();const svg=q.createSvgTag({cellSize:4,margin:2,scalable:true});$('qrBox').innerHTML=svg+'<span>🔍 كبّر</span>';$('qrBox').hidden=false;$('qrBigImg').innerHTML=svg;$('qrBigPin').textContent=H.pin;$('qrBox').onclick=()=>{$('qrBig').hidden=false};$('qrClose').onclick=()=>{$('qrBig').hidden=true}}}catch(e){}
 }
@@ -684,7 +867,7 @@ function onHostData(conn,d){
     }
     const old=H.conns[p.id];if(old&&old!==conn&&old.open){old.send({k:'dup'});setTimeout(()=>old.close(),400)}
     conn._pid=p.id;H.conns[p.id]=conn;p.online=true;
-    conn.send({k:'welcome',name:p.name,score:p.score,team:H.teams?p.team:-1});
+    conn.send({k:'welcome',name:p.name,score:p.score,team:H.teams?p.team:-1,pk:PACK});
     if(H.phase==='lobby')renderLobby();else resync(p);
     saveHost();return;
   }
@@ -830,15 +1013,16 @@ function buildReport(){
 $('repBtn').onclick=buildReport;
 
 /* ---- host persistence (survives a refresh of the teacher's page) ---- */
+const HKEY=()=>PACK==='py'?'robo_host_py':'robo_host';
 function saveHost(){if(SOLO||!H.pin)return;try{const pl={};for(const id in H.players){const p=H.players[id];pl[id]={id:p.id,tok:p.tok,name:p.name,score:p.score,streak:p.streak,ans:p.ans,team:p.team,st:p.st,bonus:p.bonus,kicked:p.kicked}}
-  ls.set('robo_host',JSON.stringify({at:Date.now(),pin:H.pin,players:pl,order:H.order,stages:H.stages,seq:H.seq,pos:H.pos??-1,phase:H.phase,mul:H.mul,teams:H.teams,gift:H.gift,seen:H.seen,qlog:H.qlog}))}catch(e){}}
-function loadHost(){try{const s=JSON.parse(ls.get('robo_host')||'null');if(!s||Date.now()-s.at>3*3600e3||s.phase==='end'||s.phase==='setup')return null;return s}catch(e){return null}}
-function clearHost(){try{localStorage.removeItem('robo_host')}catch(e){}}
+  ls.set(HKEY(),JSON.stringify({at:Date.now(),pin:H.pin,players:pl,order:H.order,stages:H.stages,seq:H.seq,pos:H.pos??-1,phase:H.phase,mul:H.mul,teams:H.teams,gift:H.gift,seen:H.seen,qlog:H.qlog}))}catch(e){}}
+function loadHost(){try{const s=JSON.parse(ls.get(HKEY())||'null');if(!s||Date.now()-s.at>3*3600e3||s.phase==='end'||s.phase==='setup')return null;return s}catch(e){return null}}
+function clearHost(){try{localStorage.removeItem(HKEY())}catch(e){}}
 $('resumeB').onclick=()=>{const s=loadHost();if(!s)return;if(!hasPeer()){$('hErr').textContent='⚠️ مشكلة بالإنترنت';return}
   Object.assign(H,{players:{},order:s.order,stages:s.stages,seq:s.seq,mul:s.mul,teams:s.teams,gift:s.gift,seen:s.seen||{},qlog:s.qlog||{}});
   for(const id in s.players)H.players[id]=Object.assign({online:false},s.players[id]);
   $('resumeB').disabled=true;$('hErr').textContent='⏳ برجّع اللعبة…';
-  openHostPeer(0,s.pin,()=>{HN.all.push({k:'rejoin'});hflush();setTimeout(()=>{HN.all.push({k:'rejoin'});hflush()},3000);const base=location.href.split('?')[0].replace(/play\.html$/,'');H.link=base+'?pin='+H.pin;$('lkUrl').textContent=base;$('pinTxt').textContent=H.pin;
+  openHostPeer(0,s.pin,()=>{HN.all.push({k:'rejoin'});hflush();setTimeout(()=>{HN.all.push({k:'rejoin'});hflush()},3000);const base0=location.href.split('?')[0].replace(/play\.html$/,'');const base=PACK==='py'?base0.replace(/python\/?$/,'')+'python/':base0;H.link=base+'?pin='+H.pin;$('lkUrl').textContent=base;$('pinTxt').textContent=H.pin;
     if(s.phase==='lobby'||s.pos<0){lobby();return}
     $('jump').innerHTML='<option value="">↪ انتقل لمرحلة…</option>'+H.stages.map(si=>`<option value="${si}">${STAGES[si].ic} ${STAGES[si].n}</option>`).join('');
     show('sHGame');H.phase='reveal';const resumeAt=(s.phase==='q'||s.phase==='count'||s.phase==='intro'||s.phase==='gift')?s.pos-1:s.pos;H.pos=resumeAt;
@@ -898,7 +1082,7 @@ function pbar(){document.querySelectorAll('.pnm').forEach(e=>e.textContent=(PL.t
 function onPlayerData(d){
   if(!d||typeof d!=='object')return;
   switch(d.k){
-    case'welcome':$('pwRobo').innerHTML=robo('idle',90);PL.name=d.name;PL.score=d.score||0;PL.team=d.team??-1;pbar();if(!PL.cur||PL.cur.done!==false){$('pwTeam').innerHTML=PL.team>=0?`<div class="streak" style="background:${TEAMS[PL.team][2]};color:#fff;font-size:22px">إنت بالفريق ${TEAMS[PL.team][0]} ${TEAMS[PL.team][1]}</div>`:'';show('sPWait')}sfx.join();break;
+    case'welcome':if(d.pk&&d.pk!==PACK)setPack(d.pk);$('pwRobo').innerHTML=robo('idle',90);PL.name=d.name;PL.score=d.score||0;PL.team=d.team??-1;pbar();if(!PL.cur||PL.cur.done!==false){$('pwTeam').innerHTML=PL.team>=0?`<div class="streak" style="background:${TEAMS[PL.team][2]};color:#fff;font-size:22px">إنت بالفريق ${TEAMS[PL.team][0]} ${TEAMS[PL.team][1]}</div>`:'';show('sPWait')}sfx.join();break;
     case'badname':PL.joined=false;$('jGo').disabled=false;$('jErr2').textContent='🙅 هالاسم مش مسموح. اكتب اسمك الحقيقي';break;
     case'dup':PL.dup=true;PL.ended=true;show('sJoin');$('jStep1').hidden=false;$('jStep2').hidden=true;$('jErr1').textContent='اللعبة انفتحت بتاب ثاني. كمّل هناك 🙂';break;
     case'kicked':PL.ended=true;show('sJoin');$('jStep1').hidden=false;$('jStep2').hidden=true;$('jNext').disabled=false;$('jErr1').textContent='المعلّم طلّعك من اللعبة.';break;
