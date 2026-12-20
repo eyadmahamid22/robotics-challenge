@@ -273,8 +273,8 @@ body.py .logo small{color:#FFD43B}
         <button class="dbtn" id="jGo">يلا! ✔</button>
         <div class="err" id="jErr2"></div>
       </div>
-      <div style="opacity:.6;font-size:13px;direction:ltr">v3.4</div>
-      <div style="opacity:.6;font-size:13px">نسخة 3.4</div>
+      <div style="opacity:.6;font-size:13px;direction:ltr">v3.5</div>
+      <div style="opacity:.6;font-size:13px">نسخة 3.5</div>
       <button class="hostlink" id="toHost">👨‍🏫 أنا المعلّم: افتح لعبة جديدة</button>
     </div>
   </div>
@@ -668,7 +668,7 @@ const STAGES_PY=[
 ];
 
 const PACKQ=new URLSearchParams(location.search);
-let PACK=/^py/i.test(PACKQ.get('pack')||'')||/\/python\/?/.test(location.pathname)?'py':'robo';
+let PACK=/^rob/i.test(PACKQ.get('pack')||'')?'robo':'py';
 let STAGES=PACK==='py'?STAGES_PY:STAGES_ROBO;
 const MZ={
  m1:{m:["#####","##G##","##.##","#S.##","#####"],d:1},
@@ -790,7 +790,7 @@ function brand(){const py=PACK==='py';document.body.classList.toggle('py',py);do
 function setPack(pk){PACK=pk==='py'?'py':'robo';STAGES=PACK==='py'?STAGES_PY:STAGES_ROBO;brand()}
 brand();
 /* =================== networking =================== */
-const PREFIX='robo26-',VER='3.4';const BUILD='34';
+const PREFIX='robo26-',VER='3.5';const BUILD='35';
 const qs=new URLSearchParams(location.search);
 const SB_URL='https://rpedqhosvwoirhdwqbmk.supabase.co',SB_KEY='sb_publishable_EXXXKr9UWlVfJWb9V5DCTw_1seWi5Db';
 let SBC=null;function sbc(){if(!SBC)SBC=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false},realtime:{params:{eventsPerSecond:40}}});return SBC}
