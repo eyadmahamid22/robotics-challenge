@@ -273,8 +273,8 @@ body.py .logo small{color:#FFD43B}
         <button class="dbtn" id="jGo">يلا! ✔</button>
         <div class="err" id="jErr2"></div>
       </div>
-      <div style="opacity:.6;font-size:13px;direction:ltr">v3.5</div>
-      <div style="opacity:.6;font-size:13px">نسخة 3.5</div>
+      <div style="opacity:.6;font-size:13px;direction:ltr">v3.6</div>
+      <div style="opacity:.6;font-size:13px">نسخة 3.6</div>
       <button class="hostlink" id="toHost">👨‍🏫 أنا المعلّم: افتح لعبة جديدة</button>
     </div>
   </div>
@@ -790,7 +790,7 @@ function brand(){const py=PACK==='py';document.body.classList.toggle('py',py);do
 function setPack(pk){PACK=pk==='py'?'py':'robo';STAGES=PACK==='py'?STAGES_PY:STAGES_ROBO;brand()}
 brand();
 /* =================== networking =================== */
-const PREFIX='robo26-',VER='3.5';const BUILD='35';
+const PREFIX='robo26-',VER='3.6';const BUILD='36';
 const qs=new URLSearchParams(location.search);
 const SB_URL='https://rpedqhosvwoirhdwqbmk.supabase.co',SB_KEY='sb_publishable_EXXXKr9UWlVfJWb9V5DCTw_1seWi5Db';
 let SBC=null;function sbc(){if(!SBC)SBC=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false},realtime:{params:{eventsPerSecond:40}}});return SBC}
@@ -838,7 +838,7 @@ function openHostPeer(tries,pin,onOpen){
 function lobby(){
   H.phase='lobby';show('sHLobby');saveHost();
   const base=location.href.split('?')[0].split('#')[0].replace(/play\.html$/,'');const ps=qs.get('ps');
-  const pb=base.replace(/python\/?$/,'');$('lkUrl').textContent=pb;H.link=pb+'?pin='+H.pin+'&v='+BUILD;
+  const pb=base.replace(/python\/?$/,'');$('lkUrl').textContent=pb;H.link=pb+'?pin='+H.pin+'&v='+BUILD+(PACK==='robo'?'&pack=robo':'');
   $('pinTxt').textContent=H.pin;renderLobby();music(true);
   try{if(typeof qrcode==='function'&&(/^https?:/.test(H.link)||qs.has('qrtest'))){const q=qrcode(0,'M');q.addData(H.link);q.make();const svg=q.createSvgTag({cellSize:4,margin:2,scalable:true});$('qrBox').innerHTML=svg+'<span>🔍 كبّر</span>';$('qrBox').hidden=false;$('qrBigImg').innerHTML=svg;$('qrBigPin').textContent=H.pin;$('qrBox').onclick=()=>{$('qrBig').hidden=false};$('qrClose').onclick=()=>{$('qrBig').hidden=true}}}catch(e){}
 }
@@ -1024,7 +1024,7 @@ $('resumeB').onclick=()=>{const s=loadHost();if(!s)return;if(!hasPeer()){$('hErr
   Object.assign(H,{players:{},order:s.order,stages:s.stages,seq:s.seq,mul:s.mul,teams:s.teams,gift:s.gift,seen:s.seen||{},qlog:s.qlog||{}});
   for(const id in s.players)H.players[id]=Object.assign({online:false},s.players[id]);
   $('resumeB').disabled=true;$('hErr').textContent='⏳ برجّع اللعبة…';
-  openHostPeer(0,s.pin,()=>{HN.all.push({k:'rejoin'});hflush();setTimeout(()=>{HN.all.push({k:'rejoin'});hflush()},3000);const base0=location.href.split('?')[0].replace(/play\.html$/,'');const base=base0.replace(/python\/?$/,'');H.link=base+'?pin='+H.pin;$('lkUrl').textContent=base;$('pinTxt').textContent=H.pin;
+  openHostPeer(0,s.pin,()=>{HN.all.push({k:'rejoin'});hflush();setTimeout(()=>{HN.all.push({k:'rejoin'});hflush()},3000);const base0=location.href.split('?')[0].replace(/play\.html$/,'');const base=base0.replace(/python\/?$/,'');H.link=base+'?pin='+H.pin+(PACK==='robo'?'&pack=robo':'');$('lkUrl').textContent=base;$('pinTxt').textContent=H.pin;
     if(s.phase==='lobby'||s.pos<0){lobby();return}
     $('jump').innerHTML='<option value="">↪ انتقل لمرحلة…</option>'+H.stages.map(si=>`<option value="${si}">${STAGES[si].ic} ${STAGES[si].n}</option>`).join('');
     show('sHGame');H.phase='reveal';const resumeAt=(s.phase==='q'||s.phase==='count'||s.phase==='intro'||s.phase==='gift')?s.pos-1:s.pos;H.pos=resumeAt;
